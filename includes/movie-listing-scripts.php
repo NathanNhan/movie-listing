@@ -5,7 +5,7 @@ add_action("admin_init","load_admin_assets");
 function load_admin_assets() {
     wp_enqueue_style('jquery-style','https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/themes/smoothness/jquery-ui.min.css');
     wp_enqueue_style( 'movie-listing-addmin-css', MPD_PLUGIN_DIR_URL . "admin/css/style.admin.css", [], MPD_PLUGIN_VERSION, true );
-    wp_enqueue_script( 'movie-listing-admin-js', MPD_PLUGIN_DIR_URL . "public/js/main.js", ['jquery','jquery-ui-sortable'], MPD_PLUGIN_VERSION, true );
+    wp_enqueue_script( 'movie-listing-admin-js', MPD_PLUGIN_DIR_URL . "admin/js/admin.js", ['jquery','jquery-ui-sortable'], MPD_PLUGIN_VERSION, true );
 }
 
 

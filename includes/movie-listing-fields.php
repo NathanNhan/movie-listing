@@ -27,6 +27,7 @@ function ml_metabox_info_callback($post) {
     $ml_ID = get_post_meta($post->ID, 'ml_ID', true);
     $ml_mppa_rating = get_post_meta($post->ID, 'ml_mppa_rating', true);
     $ml_detail = get_post_meta($post->ID, 'ml_detail', true);
+    $ml_detail_info = trim($ml_detail, " ");
     $ml_release_date = get_post_meta($post->ID, 'ml_release_date', true);
     $ml_director = get_post_meta($post->ID, 'ml_director', true);
     $ml_stars = get_post_meta($post->ID, 'ml_stars', true);
@@ -75,13 +76,22 @@ function ml_metabox_info_callback($post) {
         <!-- Field 3: ml_detail -->
         <div class="ml-metabox-field">
             <label for="ml_detail">Movie Details:</label>
+
             <?php
-            wp_editor($ml_detail, 'ml_detail', array(
-                'textarea_name' => 'ml_detail',
-                'media_buttons' => false,
-                'textarea_rows' => 10,
-                'teeny' => true
-            ));
+            $editor_wp = get_option("ml_setting_show_editor", false);
+            if($editor_wp) {
+                wp_editor($ml_detail_info, 'ml_detail', array(
+                    'textarea_name' => 'ml_detail',
+                    'media_buttons' => false,
+                    'textarea_rows' => 10,
+                    'teeny' => true
+                ));
+
+            } else {
+                ?>                   
+                    <textarea id="ml_detail" name="ml_detail" rows="5" cols="50" style="width: 100%; box-sizing: border-box;" placeholder="Nhập nội dung..."><?=  $ml_detail_info; ?></textarea>
+                <?php
+            }
             ?>
         </div>
         

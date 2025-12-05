@@ -1,0 +1,26 @@
+.movie-list {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.movie-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.movie-col img.feat-image {
+    width: 350px;
+    margin: 0 auto;
+    height: 300px;
+    display: block;
+    object-fit: cover;
+}
+
+.movie-col .movie-title{
+    padding-block: 20px!important;
+    margin: 0 !important;
+}

@@ -2,15 +2,14 @@
 
 add_shortcode("movie","ml_list_movie");
 // [movie title="Latest Movies" count="12" genre="all" pagination="off"]
-function ml_list_movie() {
+function ml_list_movie($atts, $content = null) {
    $atts = shortcode_atts(
     array( 
         'title' => 'Latest Movie',
         'count' => '12',
         'genre' => 'all',
         'pagination' => 'off'
-    ), $atts
-   );
+    ), $atts);
    
    $pagination = $atts['pagination'] == 'on' ? false : true;
 
@@ -43,6 +42,33 @@ function ml_list_movie() {
    );
 
    $movies = new WP_Query($args);
+
+   if($movies->have_posts()) {
+    //get genre slug 
+    $genre = str_replace("-"," ",$atts['genre']);
+    $output = '<div class="movie-list">';
+    while($movies->have_posts()) {
+        $movies->the_post();
+        $image = wp_get_attachment_image_src( get_post_thumbnail_id(), "single_post_thumbnail" );
+        // var_dump($image);
+
+        $output .= '<div class="movie-col">';
+        $output .= '<img class="feat-image" src="'. $image[0] . '"/>';
+        $output .= '<h5 class="movie-title">' . get_the_title() . '</h5>';
+        $output .= '<a href="' . get_permalink( ) . '"> View Details </a>';
+        $output .= '</div>';
+
+    }
+
+    $output .= '</div>';
+
+    wp_reset_postdata();
+
+    return $output;
+
+   }
+
+
 }
 
 //Taxonomy là màu sắc -> nhiều terms ([màu đỏ,'mau-do'], [màu hồng,'mau-hong'], màu xanh)

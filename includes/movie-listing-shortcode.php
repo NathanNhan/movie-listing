@@ -6,12 +6,12 @@ function ml_list_movie($atts, $content = null) {
    $atts = shortcode_atts(
     array( 
         'title' => 'Latest Movie',
-        'count' => '12',
+        'count' => '3',
         'genre' => 'all',
-        'pagination' => 'off'
+        'pagination' => 'on'
     ), $atts);
    
-   $pagination = $atts['pagination'] == 'on' ? false : true;
+   $pagination = ($atts['pagination'] == 'on') ? false : true;
 
    $paged = get_query_var('paged') ? get_query_var('paged') : 1;
    
@@ -61,6 +61,26 @@ function ml_list_movie($atts, $content = null) {
     }
 
     $output .= '</div>';
+
+
+     // Thêm phân trang nếu được bật
+    if($movies->max_num_pages > 1) {
+        $output .= '<div class="movie-pagination">';
+        
+        $output .= paginate_links(array(
+            'base'         => str_replace(999999999, '%#%', esc_url(get_pagenum_link(999999999))),
+            'format'       => '?paged=%#%',
+            'current'      => max(1, $paged),
+            'total'        => $movies->max_num_pages,
+            'prev_text'    => '&laquo; Trước',
+            'next_text'    => 'Sau &raquo;',
+            'type'         => 'plain',
+            'end_size'     => 2,
+            'mid_size'     => 2
+        ));
+        
+        $output .= '</div>'; // end movie-pagination
+    }
 
     wp_reset_postdata();
 

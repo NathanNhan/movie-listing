@@ -31,19 +31,37 @@ if(! defined('MPD_PLUGIN_DIR_URL')) {
 
 require_once MPD_PLUGIN_DIR_PATH . "/includes/movie-listing-scripts.php";
 
-if(is_admin()) {
-    require_once MPD_PLUGIN_DIR_PATH . "/includes/movie-listing-cpt.php";
-    require_once MPD_PLUGIN_DIR_PATH . "/includes/movie-listing-settings.php";
-    require_once MPD_PLUGIN_DIR_PATH . "/includes/movie-listing-fields.php";
-    require_once MPD_PLUGIN_DIR_PATH . "/includes/movie-listing-reorder.php";
-}
+
+require_once MPD_PLUGIN_DIR_PATH . "/includes/movie-listing-cpt.php";
+require_once MPD_PLUGIN_DIR_PATH . "/includes/movie-listing-settings.php";
+require_once MPD_PLUGIN_DIR_PATH . "/includes/movie-listing-fields.php";
+require_once MPD_PLUGIN_DIR_PATH . "/includes/movie-listing-reorder.php";
+
 
 require_once MPD_PLUGIN_DIR_PATH . "/includes/movie-listing-shortcode.php";
 
 
 
+// single.php -> single-movie.php
+function custom_cpt_template_loader( $template ) {
+    // 1. Check if it's a single post.
+    if ( is_singular( 'movie' ) ) {
+        // 2. Define the path to your custom template within the plugin.
+        // '__FILE__' is the path to the current plugin file.
+        $plugin_template_path = MPD_PLUGIN_DIR_PATH . '/includes/templates/single-movie.php';
 
+        // 3. Check if the template file exists.
+        if ( file_exists( $plugin_template_path ) ) {
+            // 4. Return the path to the custom template.
+            return $plugin_template_path;
+        }
+    }
 
+    // 5. Fallback: If it's not a single 'product' or the file doesn't exist,
+    // return the original $template path (letting the theme handle it).
+    return $template;
+}
+add_filter( 'template_include', 'custom_cpt_template_loader' );
 
 
 

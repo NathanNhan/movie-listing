@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if(! defined('MPD_PLUGIN_VERSION')) {
-    define('MPD_PLUGIN_VERSION','1.0.2');
+    define('MPD_PLUGIN_VERSION','1.0.3');
 }
 
 if(! defined('MPD_PLUGIN_DIR_PATH')) {
